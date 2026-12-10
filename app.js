@@ -720,6 +720,9 @@ const matchPeople = CONFIG.coworkers.filter(p => {
     const ev = CONFIG.evenement;
     const dispo = /^[abc]$/.test(ev.disposition || "") ? ev.disposition : "a";
     eventBlock.dataset.dispo = dispo;
+    const sep = ["encadre", "ligne", "bandeau"].includes(ev.separation) ? ev.separation : "";
+    if (sep) eventBlock.dataset.sep = sep;
+    document.getElementById("event-sep").textContent = sep ? (ev.intitule || "Évènement") : "";
     const partner = document.getElementById("event-partner");
     partner.innerHTML = ev.logo
       ? '<img src="' + escapeHtml(ev.logo) + '" alt="' + escapeHtml(ev.nom || "") + '"/>'

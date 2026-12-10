@@ -50,6 +50,10 @@ const CONFIG = {
     //                "b" logos + wagon qui traverse tout l'écran de temps en temps,
     //                "c" case coupée en deux couleurs + wagon qui roule en bas de l'écran
     disposition: "c",
+    // Séparation avec les entreprises : "encadre" (cadre autour de l'évènement),
+    //   "ligne" (trait avec l'intitulé au milieu), "bandeau" (bande d'un bord à l'autre) ; null = aucune
+    separation: "encadre",
+    intitule:   "Évènement du moment",
     contactId: "come",   // contact de l'équipe ci-dessous (Côme) : Prévenir de mon arrivée ou Appeler
     jusquau:   null,     // ex. "2026-12-12" (dernier jour affiché, heure de Paris) ; null = jusqu'à retrait
   },
