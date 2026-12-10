@@ -205,6 +205,80 @@ header a.address:focus-visible { outline: 3px solid var(--teal); outline-offset:
 ═══════════════════════════ */
 .event-block { margin-top: 14px; }
 
+/* Séparation avec les entreprises (CONFIG.evenement.separation) */
+.event-sep { display: none; }
+.event-block[data-sep] .event-sep {
+  display: block;
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy);
+  text-align: center;
+}
+.event-block[data-sep] .event-tag { display: none; } /* l'intitulé suffit */
+
+/* Encadré : cadre pointillé, intitulé posé sur le bord */
+.event-block[data-sep="encadre"] {
+  position: relative;
+  margin-top: 34px;
+  padding: 26px 14px 14px;
+  background: #fffacc;
+  border: 2px dashed var(--navy);
+  border-radius: 18px;
+}
+.event-block[data-sep="encadre"] .event-sep {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 5px 14px;
+  background: var(--navy);
+  color: var(--yellow);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Date et heure de l'évènement, sous les logos */
+.event-when:empty { display: none; }
+.event-when {
+  margin-top: 4px;
+  padding: 5px 14px;
+  background: var(--yellow);
+  color: var(--navy);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Ligne : trait de part et d'autre de l'intitulé */
+.event-block[data-sep="ligne"] { margin-top: 30px; }
+.event-block[data-sep="ligne"] .event-sep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.event-block[data-sep="ligne"] .event-sep::before,
+.event-block[data-sep="ligne"] .event-sep::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--navy);
+  opacity: 0.25;
+}
+
+/* Bandeau : bande colorée d'un bord à l'autre de l'écran */
+.event-block[data-sep="bandeau"] {
+  width: 100vw;
+  margin: 30px 0 0 calc(50% - 50vw);
+  padding: 22px calc(50vw - 50%) 0;
+  background: var(--teal-light);
+  border-top: 3px solid var(--teal);
+}
+.event-block[data-sep="bandeau"] .event-sep { font-size: 15px; }
+.event-block[data-sep="bandeau"] .event-train[data-dispo="c"] { margin-top: 14px; }
+
 .event-card {
   width: 100%;
   display: flex;

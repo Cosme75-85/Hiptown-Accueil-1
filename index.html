@@ -63,6 +63,7 @@
     <div class="companies-grid" id="companies-grid"></div>
     <!-- Évènement éphémère (CONFIG.evenement dans config.js) -->
     <div class="event-block" id="event-block" hidden>
+      <p class="event-sep" id="event-sep"></p>
       <button type="button" class="event-card" id="event-card">
         <span class="event-tag" id="event-tag"></span>
         <span class="event-logos">
@@ -71,13 +72,14 @@
           <span class="event-logo event-logo-partner" id="event-partner"></span>
         </span>
         <span class="event-title" id="event-title"></span>
+        <span class="event-when" id="event-when"></span>
         <span class="event-rail" aria-hidden="true"><span class="event-wagon"></span></span>
       </button>
       <button type="button" class="send-btn event-btn" id="event-btn"></button>
+      <!-- Wagon qui traverse (mises en page B et C) -->
+      <div class="event-train" id="event-train" aria-hidden="true" hidden><span class="event-wagon"></span></div>
     </div>
   </section>
-  <!-- Wagon qui traverse l'écran (mises en page B et C de l'évènement) -->
-  <div class="event-train" id="event-train" aria-hidden="true" hidden><span class="event-wagon"></span></div>
 
   <!-- ÉTAPE 2 : Personnes -->
   <section id="step-people" hidden>
