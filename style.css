@@ -424,23 +424,40 @@ body { overflow-x: clip; } /* le rail pleine largeur (C) ne crée pas de défile
   background: linear-gradient(90deg, var(--navy) 50%, #e5242a 50%);
   border-color: var(--navy);
 }
-.event-block[data-dispo="c"] .event-logos { width: 100%; gap: 0; }
-.event-block[data-dispo="c"] .event-logo { flex: 1; }
+/* Trois colonnes égales autour du rond : le × tombe pile sur la limite des deux couleurs */
+.event-block[data-dispo="c"] .event-logos {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+}
+.event-block[data-dispo="c"] .event-logo { justify-self: center; min-width: 0; max-width: 100%; }
+.event-block[data-dispo="c"] .event-logo-hiptown { padding: 0 8px; }
+.event-block[data-dispo="c"] .event-logo-hiptown img { max-width: 100%; height: auto; max-height: 44px; }
 .event-block[data-dispo="c"] .event-logo-partner:not(:has(img)) { background: transparent; padding: 0; }
-.event-block[data-dispo="c"] .event-logo-partner:has(img) { flex: none; margin-left: 10px; padding: 8px 10px; height: auto; }
-.event-block[data-dispo="c"] .event-logo-partner img { max-width: 120px; }
+.event-block[data-dispo="c"] .event-logo-partner:has(img) { padding: 7px 9px; height: auto; max-width: calc(100% - 16px); }
+.event-block[data-dispo="c"] .event-logo-partner img { max-width: 100%; max-height: 34px; }
 .event-block[data-dispo="c"] .event-partner-name { color: var(--white); }
+/* × dessiné (deux traits) : centré au pixel près dans le rond, quelle que soit la police */
 .event-block[data-dispo="c"] .event-x {
-  width: 36px; height: 36px; flex: none;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--yellow); color: var(--navy); border-radius: 50%; font-size: 20px;
+  position: relative;
+  width: 36px; height: 36px;
+  background: var(--yellow); border-radius: 50%;
+  font-size: 0; color: transparent;
 }
-.event-block[data-dispo="c"] /* Avec les deux logos, le nom écrit ne sert qu'aux lecteurs d'écran */
-.event-block[data-dispo] .event-title {
-  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+.event-block[data-dispo="c"] .event-x::before,
+.event-block[data-dispo="c"] .event-x::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 16px; height: 3px;
+  background: var(--navy);
+  border-radius: 2px;
+  transform: translate(-50%, -50%) rotate(45deg);
 }
-
-.event-title { color: var(--white); }
+.event-block[data-dispo="c"] .event-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.event-block[data-dispo="c"] .event-title { color: var(--white); }
 
 @media (prefers-reduced-motion: reduce) {
   .event-wagon, .event-train .event-wagon, .event-rail .event-wagon { animation: none !important; }
