@@ -352,7 +352,9 @@ body { overflow-x: clip; } /* le rail pleine largeur (C) ne crée pas de défile
 }
 .event-block[data-dispo="c"] .event-logos { width: 100%; gap: 0; }
 .event-block[data-dispo="c"] .event-logo { flex: 1; }
-.event-block[data-dispo="c"] .event-logo-partner { background: transparent; padding: 0; }
+.event-block[data-dispo="c"] .event-logo-partner:not(:has(img)) { background: transparent; padding: 0; }
+.event-block[data-dispo="c"] .event-logo-partner:has(img) { flex: none; margin-left: 10px; padding: 8px 10px; height: auto; }
+.event-block[data-dispo="c"] .event-logo-partner img { max-width: 120px; }
 .event-block[data-dispo="c"] .event-partner-name { color: var(--white); }
 .event-block[data-dispo="c"] .event-x {
   width: 36px; height: 36px; flex: none;
