@@ -723,6 +723,10 @@ const matchPeople = CONFIG.coworkers.filter(p => {
     const sep = ["encadre", "ligne", "bandeau"].includes(ev.separation) ? ev.separation : "";
     if (sep) eventBlock.dataset.sep = sep;
     document.getElementById("event-sep").textContent = sep ? (ev.intitule || "Évènement") : "";
+    document.getElementById("event-when").textContent = ev.quand || "";
+    // Encadré : le wagon roule sous le cadre, d'un bord à l'autre de l'écran
+    const trainEl = document.getElementById("event-train");
+    if (sep === "encadre" && trainEl) eventBlock.after(trainEl);
     const partner = document.getElementById("event-partner");
     partner.innerHTML = ev.logo
       ? '<img src="' + escapeHtml(ev.logo) + '" alt="' + escapeHtml(ev.nom || "") + '"/>'

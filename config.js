@@ -40,6 +40,7 @@ const CONFIG = {
   evenement: {
     titre:     "Hiptown X le Wagon",
     sousTitre: "Évènement éphémère",
+    quand:     "Le 10/12/2026 à 18h",   // date et heure affichées dans la case ; null = rien
     bouton:    "Je viens pour l'évènement",
     // Logo du partenaire (fichier à côté de index.html, ex. "Logo_le_wagon.png") ; null = nom écrit
     logo:      "Logo_le_wagon.png",
@@ -55,7 +56,7 @@ const CONFIG = {
     separation: "encadre",
     intitule:   "Évènement du moment",
     contactId: "come",   // contact de l'équipe ci-dessous (Côme) : Prévenir de mon arrivée ou Appeler
-    jusquau:   null,     // ex. "2026-12-12" (dernier jour affiché, heure de Paris) ; null = jusqu'à retrait
+    jusquau:   "2026-12-10",     // ex. "2026-12-12" (dernier jour affiché, heure de Paris) ; null = jusqu'à retrait
   },
 
   coworkers: [

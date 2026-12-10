@@ -239,10 +239,17 @@ header a.address:focus-visible { outline: 3px solid var(--teal); outline-offset:
   border-radius: 999px;
   white-space: nowrap;
 }
-.event-block[data-sep="encadre"] .event-train[data-dispo="c"] {
-  width: auto;
-  margin: 10px 0 0;
-  height: 56px;
+
+/* Date et heure de l'évènement, sous les logos */
+.event-when:empty { display: none; }
+.event-when {
+  margin-top: 4px;
+  padding: 5px 14px;
+  background: var(--yellow);
+  color: var(--navy);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 /* Ligne : trait de part et d'autre de l'intitulé */
