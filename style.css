@@ -201,6 +201,62 @@ header a.address:focus-visible { outline: 3px solid var(--teal); outline-offset:
 }
 
 /* ═══════════════════════════
+   ÉVÈNEMENT ÉPHÉMÈRE (CONFIG.evenement)
+═══════════════════════════ */
+.event-block { margin-top: 14px; }
+
+.event-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 22px 14px;
+  background: var(--navy);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-lg);
+  color: var(--white);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+
+.event-card:hover {
+  border-color: var(--yellow);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(30, 24, 71, 0.25);
+}
+
+.event-card:focus-visible, .event-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+.event-tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--teal);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.event-tag:empty { display: none; }
+
+.event-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.send-btn.event-btn {
+  margin-top: 10px;
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+.send-btn.event-btn:hover { background: #f5dd00; }
+
+/* ═══════════════════════════
    ALPHABET BAR
 ═══════════════════════════ */
 .alphabet-bar {

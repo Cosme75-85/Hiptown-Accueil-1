@@ -68,6 +68,7 @@
   let accessCode        = "";   // code d'accès tapé pour la case en cours (envoyé à Apps Script)
   let pinForCall        = null; // contact à appeler : le code tapé sert à obtenir son numéro
   let revealedPhone     = "";   // numéro obtenu avec le code, pour le contact affiché
+  let fromEvent         = false; // contact ouvert par le bouton de l'évènement : « Retour » ramène aux entreprises
 
   // ── Étapes ────────────────────────────────────────────
   function showStep(step) {
@@ -306,6 +307,7 @@
   function buildCompanies(filter) {
     companiesGrid.innerHTML = "";
     filter = (filter || "").toLowerCase();
+    showEvent(filter);
 
     const featured = CONFIG.companies.filter(c => c.featured);
     const others   = CONFIG.companies
@@ -490,6 +492,7 @@ const matchPeople = CONFIG.coworkers.filter(p => {
   // Contact avec téléphone : choix « Prévenir » ou « Appeler ». Le numéro de l'équipe Hiptown est
   // dans config.js ; celui d'une entreprise n'est donné par Apps Script qu'avec son code d'accès.
   function selectPerson(person) {
+    fromEvent = false;
     selectedPerson = person;
     if (person.general) selectedCompany = CONFIG.companies.find(c => c.id === person.companyId) || selectedCompany;
     revealedPhone = "";
@@ -643,6 +646,7 @@ const matchPeople = CONFIG.coworkers.filter(p => {
   }
 
   function reset() {
+    fromEvent       = false;
     accessCode      = "";
     pinForCall      = null;
     revealedPhone   = "";
@@ -657,15 +661,57 @@ const matchPeople = CONFIG.coworkers.filter(p => {
   // ── Écouteurs ─────────────────────────────────────────
   backBtn.addEventListener("click", function () {
     if (!selectedPerson) return showStep("companies");
+    if (fromEvent && !canCall(selectedPerson)) return reset();
     showStep(canCall(selectedPerson) ? "choice" : "people");
   });
-  backToPeople.addEventListener("click", function () { showStep("people"); });
+  backToPeople.addEventListener("click", function () {
+    if (fromEvent) return reset();
+    showStep("people");
+  });
   choiceNotify.addEventListener("click", function () { openForm(selectedPerson); });
   sendBtn.addEventListener("click", sendNotification);
   resetBtn.addEventListener("click", reset);
   visitorName.addEventListener("input", function () {
     visitorName.classList.remove("error");
   });
+
+  // ── Évènement éphémère (CONFIG.evenement) ─────────────
+  const eventBlock = document.getElementById("event-block");
+
+  /** Contact de l'évènement, ou null si pas d'évènement en cours (absent, terminé, contact inconnu). */
+  function eventContact() {
+    const ev = CONFIG.evenement;
+    if (!ev || !ev.titre) return null;
+    if (ev.jusquau) {
+      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      if (today > ev.jusquau) return null;
+    }
+    return CONFIG.coworkers.find(p => p.id === ev.contactId) || null;
+  }
+
+  function showEvent(filter) {
+    if (!eventBlock) return; // page sans emplacement d'évènement (ex. Marseille)
+    const person = eventContact();
+    eventBlock.hidden = !person || !!filter; // caché pendant une recherche
+    if (!person) return;
+    document.getElementById("event-tag").textContent   = CONFIG.evenement.sousTitre || "";
+    document.getElementById("event-title").textContent = CONFIG.evenement.titre;
+    document.getElementById("event-btn").textContent   = CONFIG.evenement.bouton || "Je viens pour l'évènement";
+  }
+
+  function openEvent() {
+    const person = eventContact();
+    if (!person) return;
+    accessCode = "";
+    pinForCall = null;
+    selectedCompany = CONFIG.companies.find(c => c.id === person.companyId) || null;
+    selectPerson(person);
+    fromEvent = true;
+  }
+  if (eventBlock) {
+    document.getElementById("event-card").addEventListener("click", openEvent);
+    document.getElementById("event-btn").addEventListener("click", openEvent);
+  }
 
   // ── Init ──────────────────────────────────────────────
   buildCompanies();
