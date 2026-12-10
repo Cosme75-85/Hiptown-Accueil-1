@@ -42,10 +42,10 @@ const CONFIG = {
     sousTitre: "Évènement éphémère",
     bouton:    "Je viens pour l'évènement",
     // Logo du partenaire (fichier à côté de index.html, ex. "Logo_le_wagon.png") ; null = nom écrit
-    logo:      null,
+    logo:      "Logo_le_wagon.png",
     nom:       "le Wagon",
     // Image du wagon qui roule (ex. le wagon du logo, détouré) ; null = wagon dessiné
-    wagon:     null,
+    wagon:     "Wagon_le_wagon.png",   // le wagon du logo, en rouge sur fond transparent
     // Mise en page : "a" logos + wagon sur un rail dans la case,
     //                "b" logos + wagon qui traverse tout l'écran de temps en temps,
     //                "c" case coupée en deux couleurs + wagon qui roule en bas de l'écran
