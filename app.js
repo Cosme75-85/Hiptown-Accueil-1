@@ -78,6 +78,7 @@
     stepChoice.hidden    = step !== "choice";
     stepForm.hidden      = step !== "form";
     stepSuccess.hidden   = step !== "success";
+    if (typeof updateTrain === "function") updateTrain();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -693,10 +694,48 @@ const matchPeople = CONFIG.coworkers.filter(p => {
     if (!eventBlock) return; // page sans emplacement d'évènement (ex. Marseille)
     const person = eventContact();
     eventBlock.hidden = !person || !!filter; // caché pendant une recherche
-    if (!person) return;
+    if (!person) return updateTrain();
     document.getElementById("event-tag").textContent   = CONFIG.evenement.sousTitre || "";
     document.getElementById("event-title").textContent = CONFIG.evenement.titre;
     document.getElementById("event-btn").textContent   = CONFIG.evenement.bouton || "Je viens pour l'évènement";
+    decorateEvent();
+    updateTrain();
+  }
+
+  // Wagon dessiné (utilisé si CONFIG.evenement.wagon est vide)
+  const WAGON_SVG = '<svg viewBox="0 0 120 64" aria-hidden="true">' +
+    '<rect x="4" y="6" width="112" height="42" rx="9" fill="#e5242a"/>' +
+    '<rect x="4" y="38" width="112" height="6" fill="#b81b20"/>' +
+    '<rect x="16" y="15" width="24" height="16" rx="3" fill="#fff"/>' +
+    '<rect x="48" y="15" width="24" height="16" rx="3" fill="#fff"/>' +
+    '<rect x="80" y="15" width="24" height="16" rx="3" fill="#fff"/>' +
+    '<circle cx="30" cy="52" r="9" fill="#1e1847"/><circle cx="30" cy="52" r="3.5" fill="#ffe700"/>' +
+    '<circle cx="90" cy="52" r="9" fill="#1e1847"/><circle cx="90" cy="52" r="3.5" fill="#ffe700"/></svg>';
+
+  let eventDecorated = false;
+  /** Logos et wagon de l'évènement, selon la mise en page choisie (une seule fois). */
+  function decorateEvent() {
+    if (eventDecorated) return;
+    eventDecorated = true;
+    const ev = CONFIG.evenement;
+    const dispo = /^[abc]$/.test(ev.disposition || "") ? ev.disposition : "a";
+    eventBlock.dataset.dispo = dispo;
+    const partner = document.getElementById("event-partner");
+    partner.innerHTML = ev.logo
+      ? '<img src="' + escapeHtml(ev.logo) + '" alt="' + escapeHtml(ev.nom || "") + '"/>'
+      : '<span class="event-partner-name">' + escapeHtml(ev.nom || "") + '</span>';
+    const wagonHtml = ev.wagon ? '<img src="' + escapeHtml(ev.wagon) + '" alt=""/>' : WAGON_SVG;
+    document.querySelectorAll(".event-wagon").forEach(w => { w.innerHTML = wagonHtml; });
+    const train = document.getElementById("event-train");
+    if (train) train.dataset.dispo = dispo;
+  }
+
+  /** Wagon qui traverse l'écran : seulement sur la liste des entreprises, évènement affiché. */
+  function updateTrain() {
+    const train = document.getElementById("event-train");
+    if (!train || !eventBlock) return;
+    const dispo = eventBlock.dataset.dispo;
+    train.hidden = eventBlock.hidden || stepCompanies.hidden || (dispo !== "b" && dispo !== "c");
   }
 
   function openEvent() {

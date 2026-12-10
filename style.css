@@ -242,6 +242,11 @@ header a.address:focus-visible { outline: 3px solid var(--teal); outline-offset:
 
 .event-tag:empty { display: none; }
 
+/* Avec les deux logos, le nom écrit ne sert qu'aux lecteurs d'écran */
+.event-block[data-dispo] .event-title {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
 .event-title {
   font-size: 22px;
   font-weight: 700;
@@ -255,6 +260,116 @@ header a.address:focus-visible { outline: 3px solid var(--teal); outline-offset:
 }
 
 .send-btn.event-btn:hover { background: #f5dd00; }
+
+/* Logos Hiptown × partenaire */
+.event-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 4px 0 2px;
+}
+.event-logo { display: flex; align-items: center; justify-content: center; height: 56px; }
+.event-logo img { max-height: 100%; max-width: 130px; object-fit: contain; display: block; }
+.event-logo-hiptown img { filter: brightness(10); height: 44px; }
+.event-logo-partner {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+}
+.event-partner-name { color: #e5242a; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.event-x { color: var(--yellow); font-size: 26px; font-weight: 700; }
+
+/* Wagon (dessin ou image) */
+.event-wagon { display: block; width: 64px; }
+.event-wagon svg, .event-wagon img { display: block; width: 100%; height: auto; }
+
+/* A : wagon qui roule sur un rail dans la case */
+.event-rail { display: none; }
+.event-block[data-dispo="a"] .event-rail {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 40px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-bottom: 3px dashed rgba(255, 231, 0, 0.55);
+}
+.event-block[data-dispo="a"] .event-rail .event-wagon {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  animation: event-roll-card 7s linear infinite;
+}
+@keyframes event-roll-card {
+  from { transform: translateX(-70px); }
+  to   { transform: translateX(calc(100vw)); }
+}
+
+/* B et C : wagon qui traverse l'écran */
+.event-train {
+  position: fixed;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 20;
+  overflow: hidden;
+}
+.event-train .event-wagon { width: 90px; }
+.event-train[data-dispo="b"] { top: 58%; height: 70px; }
+.event-train[data-dispo="b"] .event-wagon {
+  transform: translateX(-100px);
+  animation: event-cross 10s ease-in-out infinite;
+  filter: drop-shadow(0 6px 10px rgba(30, 24, 71, 0.25));
+}
+@keyframes event-cross {
+  0%, 20%  { transform: translateX(-100px); }
+  65%, 100% { transform: translateX(calc(100vw + 20px)); }
+}
+body { overflow-x: clip; } /* le rail pleine largeur (C) ne crée pas de défilement horizontal */
+.event-train[data-dispo="c"] {
+  position: relative; /* sous le bouton, d'un bord à l'autre de l'écran */
+  width: 100vw;
+  margin: 18px 0 0 calc(50% - 50vw);
+  height: 60px;
+  border-bottom: 4px solid var(--navy);
+}
+.event-train[data-dispo="c"] .event-wagon {
+  position: absolute;
+  bottom: 0;
+  width: 72px;
+  animation: event-cross-c 9s linear infinite;
+}
+@keyframes event-cross-c {
+  from { transform: translateX(-90px); }
+  to   { transform: translateX(calc(100vw + 10px)); }
+}
+
+/* C : case coupée en deux couleurs */
+.event-block[data-dispo="c"] .event-card {
+  background: linear-gradient(90deg, var(--navy) 50%, #e5242a 50%);
+  border-color: var(--navy);
+}
+.event-block[data-dispo="c"] .event-logos { width: 100%; gap: 0; }
+.event-block[data-dispo="c"] .event-logo { flex: 1; }
+.event-block[data-dispo="c"] .event-logo-partner { background: transparent; padding: 0; }
+.event-block[data-dispo="c"] .event-partner-name { color: var(--white); }
+.event-block[data-dispo="c"] .event-x {
+  width: 36px; height: 36px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--yellow); color: var(--navy); border-radius: 50%; font-size: 20px;
+}
+.event-block[data-dispo="c"] /* Avec les deux logos, le nom écrit ne sert qu'aux lecteurs d'écran */
+.event-block[data-dispo] .event-title {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.event-title { color: var(--white); }
+
+@media (prefers-reduced-motion: reduce) {
+  .event-wagon, .event-train .event-wagon, .event-rail .event-wagon { animation: none !important; }
+  .event-train { display: none; }
+}
 
 /* ═══════════════════════════
    ALPHABET BAR

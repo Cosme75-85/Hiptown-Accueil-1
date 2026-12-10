@@ -41,6 +41,15 @@ const CONFIG = {
     titre:     "Hiptown X le Wagon",
     sousTitre: "Évènement éphémère",
     bouton:    "Je viens pour l'évènement",
+    // Logo du partenaire (fichier à côté de index.html, ex. "Logo_le_wagon.png") ; null = nom écrit
+    logo:      null,
+    nom:       "le Wagon",
+    // Image du wagon qui roule (ex. le wagon du logo, détouré) ; null = wagon dessiné
+    wagon:     null,
+    // Mise en page : "a" logos + wagon sur un rail dans la case,
+    //                "b" logos + wagon qui traverse tout l'écran de temps en temps,
+    //                "c" case coupée en deux couleurs + wagon qui roule en bas de l'écran
+    disposition: "a",
     contactId: "come",   // contact de l'équipe ci-dessous (Côme) : Prévenir de mon arrivée ou Appeler
     jusquau:   null,     // ex. "2026-12-12" (dernier jour affiché, heure de Paris) ; null = jusqu'à retrait
   },
