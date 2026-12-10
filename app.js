@@ -765,5 +765,7 @@ const matchPeople = CONFIG.coworkers.filter(p => {
   loadPortailCompanies().then(function () {
     if (!companySearch.value.trim()) buildCompanies();
   });
+  // Lien direct (QR code de l'affiche) : …/#evenement ouvre le contact de l'évènement
+  if (location.hash === "#evenement") openEvent();
 
 })();
