@@ -34,6 +34,17 @@ const CONFIG = {
     },
   ],
 
+  // ── Évènement éphémère : case sous les entreprises + bouton vers un contact de l'équipe ──
+  // Pour la retirer après l'évènement : remplacer tout le bloc par « evenement: null, »
+  // (ou mettre une date dans « jusquau » : la case disparaît toute seule le lendemain).
+  evenement: {
+    titre:     "Hiptown X le Wagon",
+    sousTitre: "Évènement éphémère",
+    bouton:    "Je viens pour l'évènement",
+    contactId: "come",   // contact de l'équipe ci-dessous (Côme) : Prévenir de mon arrivée ou Appeler
+    jusquau:   null,     // ex. "2026-12-12" (dernier jour affiché, heure de Paris) ; null = jusqu'à retrait
+  },
+
   coworkers: [
     {
       id:          "anne-lise",   // identifiant connu d'Apps Script (ACCUEIL_TEAM_CONTACTS dans Accueil.gs)
