@@ -49,7 +49,7 @@ const CONFIG = {
     // Mise en page : "a" logos + wagon sur un rail dans la case,
     //                "b" logos + wagon qui traverse tout l'écran de temps en temps,
     //                "c" case coupée en deux couleurs + wagon qui roule en bas de l'écran
-    disposition: "a",
+    disposition: "c",
     contactId: "come",   // contact de l'équipe ci-dessous (Côme) : Prévenir de mon arrivée ou Appeler
     jusquau:   null,     // ex. "2026-12-12" (dernier jour affiché, heure de Paris) ; null = jusqu'à retrait
   },
