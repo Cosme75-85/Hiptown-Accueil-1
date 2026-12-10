@@ -65,11 +65,19 @@
     <div class="event-block" id="event-block" hidden>
       <button type="button" class="event-card" id="event-card">
         <span class="event-tag" id="event-tag"></span>
+        <span class="event-logos">
+          <span class="event-logo event-logo-hiptown"><img src="Logo%20Hiptown%20site.png" alt="Hiptown"/></span>
+          <span class="event-x" aria-hidden="true">×</span>
+          <span class="event-logo event-logo-partner" id="event-partner"></span>
+        </span>
         <span class="event-title" id="event-title"></span>
+        <span class="event-rail" aria-hidden="true"><span class="event-wagon"></span></span>
       </button>
       <button type="button" class="send-btn event-btn" id="event-btn"></button>
     </div>
   </section>
+  <!-- Wagon qui traverse l'écran (mises en page B et C de l'évènement) -->
+  <div class="event-train" id="event-train" aria-hidden="true" hidden><span class="event-wagon"></span></div>
 
   <!-- ÉTAPE 2 : Personnes -->
   <section id="step-people" hidden>
