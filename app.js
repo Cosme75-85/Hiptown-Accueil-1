@@ -237,13 +237,19 @@
   }
 
   /** Documents d'une collection du portail pour la ville de la page. */
-  async function runQuery(p, collectionId) {
+  // Cases de la ville avec field == true (manual ou visible). Les règles Firestore ne laissent lire
+  // sans connexion que les cases affichées : la requête doit donc le demander elle-même.
+  async function runQuery(p, collectionId, field) {
+    const equals = (path, value) => ({ fieldFilter: { field: { fieldPath: path }, op: "EQUAL", value: value } });
     const res = await fetch(p.firestoreUrl + ":runQuery?key=" + encodeURIComponent(p.apiKey), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ structuredQuery: {
         from: [{ collectionId: collectionId }],
-        where: { fieldFilter: { field: { fieldPath: "city" }, op: "EQUAL", value: { stringValue: p.city } } },
+        where: { compositeFilter: { op: "AND", filters: [
+          equals("city", { stringValue: p.city }),
+          equals(field, { booleanValue: true }),
+        ] } },
         limit: 500,
       } }),
     });
@@ -256,7 +262,16 @@
     if (!p || !p.firestoreUrl || !p.city) return;
     try {
       // Cases de la ville (lecture publique, sans connexion)
-      const rows = await runQuery(p, "accueil");
+      // (deux requêtes : cases ajoutées par l'équipe, puis entreprises qui ont choisi d'apparaître)
+      const [manualRows, visibleRows] = await Promise.all([
+        runQuery(p, "accueil", "manual"), runQuery(p, "accueil", "visible"),
+      ]);
+      const seen = new Set();
+      const rows = manualRows.concat(visibleRows).filter(r => {
+        if (!r.document || seen.has(r.document.name)) return false;
+        seen.add(r.document.name);
+        return true;
+      }).sort((a, b) => (a.document.name < b.document.name ? -1 : 1)); // même ordre qu'avant (par identifiant)
       const known = new Set(CONFIG.companies.map(c => c.id));
       rows.filter(r => r.document).forEach(function (r, i) {
         const d = r.document;
